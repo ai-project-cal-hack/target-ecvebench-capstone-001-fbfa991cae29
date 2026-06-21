@@ -501,6 +501,9 @@ extern void *kern_os_realloc(void *addr, size_t nsize);
 
 static void *cs_kern_os_calloc(size_t num, size_t size)
 {
+	if (size != 0 && num > ((size_t)-1) / size) {
+		return NULL;
+	}
 	return kern_os_malloc(num * size); // malloc bzeroes the buffer
 }
 

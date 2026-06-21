@@ -57,7 +57,11 @@ void *CAPSTONE_API cs_winkernel_malloc(size_t size)
 // calloc()
 void *CAPSTONE_API cs_winkernel_calloc(size_t n, size_t size)
 {
-	size_t total = n * size;
+	size_t total = 0;
+
+	if (!NT_SUCCESS(RtlSizeTMult(n, size, &total))) {
+		return NULL;
+	}
 
 	void *new_ptr = cs_winkernel_malloc(total);
 	if (!new_ptr) {
